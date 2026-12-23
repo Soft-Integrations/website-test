@@ -17,8 +17,11 @@ function make(w,key){
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
   var sat=false;
   map.on('style.load',function(){if(!d.r.length||map.getSource('route'))return;map.addSource('route',{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:d.r}}});map.addLayer({id:'route',type:'line',source:'route',paint:{'line-color':sat?'#EFDDB4':'#6E4C14','line-width':3,'line-dasharray':[2.5,2]}})});
-  d.m.forEach(function(m){var p=document.createElement('div'),b=document.createElement('b');p.className='pin';p.textContent=m[3]||'';b.className=m[4];b.textContent=m[2];p.appendChild(b);new maplibregl.Marker({element:p}).setLngLat([m[0],m[1]]).addTo(map)});
-  var style=maplibreArcGIS.BasemapStyle.applyStyle(map,{style:'arcgis/streets',token:key,preferences:{language:nl?'nl':'en'}});
+  var pins=d.m.map(function(m){var p=document.createElement('div'),b=document.createElement('b');p.className='pin';p.textContent=m[3]||'';b.className=m[4];b.textContent=m[2];p.appendChild(b);new maplibregl.Marker({element:p}).setLngLat([m[0],m[1]]).addTo(map);return p});
+  function filt(){if(w.dataset.on==null)return;var on=w.dataset.on?w.dataset.on.split(',').map(Number):[],B=new maplibregl.LngLatBounds();d.m.forEach(function(m,i){var ok=on.indexOf(m[3])>=0;pins[i].style.display=ok?'':'none';if(ok)B.extend([m[0],m[1]])});
+    if(on.length===d.m.length)map.fitBounds([[d.b[0],d.b[1]],[d.b[2],d.b[3]]]);else if(on.length)map.fitBounds(B,{padding:{top:70,bottom:50,left:60,right:110},maxZoom:9})}
+  w.addEventListener('mapfilter',filt);filt();
+  var style=maplibreArcGIS.BasemapStyle.applyStyle(map,{style:'arcgis/streets',token:key,preferences:{language:nl?'nl':'en'},attributionControl:{collapsed:true}});
   style.on('BasemapStyleError',function(){if(!w.classList.contains('live'))fail()});
   var t=setTimeout(function(){if(!w.classList.contains('live'))fail()},15000);
   map.once('idle',function(){if(done)return;clearTimeout(t);w.classList.add('live');w.querySelector('svg').setAttribute('aria-hidden','true')});

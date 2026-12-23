@@ -93,7 +93,7 @@ if(reps){(function(){var s=$$('.rep',reps),t=$$('.tabs a');function go(){var h=l
 function mailto(s,b){return 'mailto:info@gambia-birdingexperience.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b.replace(/\n/g,'\r\n'))}
 $$('[data-hide]').forEach(function(b){b.addEventListener('click',function(){if(S.f.hide!=='2')S.f.hide='1';save();location.href='my-list.html'})});
 /* filters: lodges, team */
-$$('.fl').forEach(function(fl){var c={},it=$$('[data-c],[data-r]',fl.parentNode).filter(function(e){return e.classList.contains('blk')});$$('.tg',fl).forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;c[g.dataset.f]=b.dataset.v;$$('button',g).forEach(function(x){x.setAttribute('aria-pressed',x===b)});var n=0;it.forEach(function(i){var ok=Object.keys(c).every(function(k){return !c[k]||i.dataset[k]===c[k]});i.hidden=!ok;if(ok)n++});var o=$('#nol');if(o)o.hidden=!!n})})});
+$$('.fl').forEach(function(fl){var c={},it=$$('[data-c],[data-r]',fl.parentNode).filter(function(e){return e.classList.contains('blk')});$$('.tg',fl).forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;c[g.dataset.f]=b.dataset.v;$$('button',g).forEach(function(x){x.setAttribute('aria-pressed',x===b)});var n=0,on=[];it.forEach(function(i,x){var ok=Object.keys(c).every(function(k){return !c[k]||i.dataset[k]===c[k]});i.hidden=!ok;if(ok){n++;on.push(x+1)}});var mw=$('.mapw',fl.parentNode);if(mw){mw.dataset.on=on.join(',');$$('svg [data-n]',mw).forEach(function(e){e.style.display=on.indexOf(+e.dataset.n)<0?'none':''});mw.dispatchEvent(new Event('mapfilter'))}var o=$('#nol');if(o)o.hidden=!!n})})});
 /* vehicle calendar */
 var wks=$('#weeks');
 if(wks)(function(){
