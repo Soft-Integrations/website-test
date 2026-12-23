@@ -29,7 +29,7 @@ if(list){(function(){
   if(b[4]!==grp){grp=b[4];h=el('h2','gh',gn[grp]);h.rows=[];heads.push(h);frag.appendChild(h)}
   var r=el('div','br');r.id='b'+b[0];r.b=b;r.s=norm(b[2]+' '+b[3]);
   var o=el('button','bo');o.type='button';o.appendChild(el('span','nr',b[0]));var t=el('span','bt');t.appendChild(el('b','',name(b)));t.appendChild(el('span','',other(b)));o.appendChild(t);
-  if(D.photos[b[0]]){var im=el('img','th');im.src=root+'img/'+D.photos[b[0]]+'.jpg';im.alt='';im.loading='lazy';o.appendChild(im)}
+  if(D.photos[b[0]]){var im=el('img','th');im.src=root+'img/'+D.photos[b[0]][0]+'.jpg';im.alt='';im.loading='lazy';o.appendChild(im)}
   o.addEventListener('click',function(){show(r)});r.appendChild(o);r.appendChild(pickBtns(b[0]));h.rows.push(r);rows.push(r);frag.appendChild(r)});
  list.appendChild(frag);
  var nar=window.matchMedia('(max-width:900px)');
@@ -38,7 +38,7 @@ if(list){(function(){
  function show(r){
   if(nar.matches&&cur===r&&!det.hidden){det.hidden=true;return}
   if(cur)cur.classList.remove('on');cur=r;r.classList.add('on');det.hidden=false;det.textContent='';var b=r.b,p=D.photos[b[0]];
-  if(p){var im=el('img');im.src=root+'img/'+p+'.jpg';im.alt=name(b);im.width=800;im.height=485;det.appendChild(im)}else{var x=el('div','nop');var i=el('img');i.src=root+'img/icon-birding.png';i.alt='';x.appendChild(i);x.appendChild(el('p','',L('Photo to follow','Foto volgt')));det.appendChild(x)}
+  if(p){var im=el('img');im.src=root+'img/'+p[0]+'.jpg';im.alt=name(b);im.width=p[1];im.height=p[2];im.className=p[2]>p[1]?'pt':'ls';det.appendChild(im)}else{var x=el('div','nop');var i=el('img');i.src=root+'img/icon-birding.png';i.alt='';x.appendChild(i);x.appendChild(el('p','',L('Photo to follow','Foto volgt')));det.appendChild(x)}
   var c=el('div','dc');c.appendChild(el('p','eye',L('Plate ','Plaat ')+b[1]+' · nr '+b[0]));c.appendChild(el('h2','',name(b)));c.appendChild(el('p','ot',other(b)+' · '+gn[b[4]]));c.appendChild(pickBtns(b[0]));
   var pl=D.plan[b[0]];c.appendChild(el('h3','',L('In our trips','In onze reizen')));
   if(pl){var u=el('ul'),tx={};pl.forEach(function(k){(tx[k[0]]=tx[k[0]]||[]).push(k[1])});Object.keys(tx).forEach(function(k){var ds=tx[k].filter(Boolean),li=el('li'),a=el('a','',D.trips[k][0]);a.href='trip-'+D.trips[k][1]+'.html'+(ds.length?'#day-'+ds[0]:'');li.appendChild(a);if(ds.length)li.appendChild(document.createTextNode(', '+L('day ','dag ')+ds.join(', ')));u.appendChild(li)});c.appendChild(u)}
@@ -89,4 +89,37 @@ if(js){(function(){var ul=$('#jl'),m={};D.sights.forEach(function(s){(m[s[0]]=m[
 var reps=$('#reps');
 if(reps){(function(){var s=$$('.rep',reps),t=$$('.tabs a');function go(){var h=location.hash||'#day-9',i=Math.max(0,t.findIndex(function(a){return a.hash===h}));s.forEach(function(x,j){x.hidden=j!==i});t.forEach(function(a,j){if(j===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});var a=t[i],p=a.parentNode;p.scrollLeft=a.offsetLeft-p.clientWidth/2+40}
  t.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'',a.hash);go()})});window.addEventListener('hashchange',go);go();if(location.hash)window.scrollTo(0,0)})()}
+/* part 2 */
+function mailto(s,b){return 'mailto:info@gambia-birdingexperience.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b.replace(/\n/g,'\r\n'))}
+$$('[data-hide]').forEach(function(b){b.addEventListener('click',function(){if(S.f.hide!=='2')S.f.hide='1';save();location.href='my-list.html'})});
+/* filters: lodges, team */
+$$('.fl').forEach(function(fl){var c={},it=$$('[data-c],[data-r]',fl.parentNode).filter(function(e){return e.classList.contains('blk')});$$('.tg',fl).forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;c[g.dataset.f]=b.dataset.v;$$('button',g).forEach(function(x){x.setAttribute('aria-pressed',x===b)});var n=0;it.forEach(function(i){var ok=Object.keys(c).every(function(k){return !c[k]||i.dataset[k]===c[k]});i.hidden=!ok;if(ok)n++});var o=$('#nol');if(o)o.hidden=!!n})})});
+/* vehicle calendar */
+var wks=$('#weeks');
+if(wks)(function(){
+ var V=[{n:'Minibus · Mitsubishi Rosa',t:20,c:['00000001111100','11111111111111','00000000000000','00010000000000','00000000111111','11111111000000','00000000000000','00001100000000']},{n:L('4×4 · off-road','4×4 · terreinwagen'),t:7,c:['11111111000000','00011100001000','00000000000000','11111111110000','00000000000000','00110000001100','11110000000000','00000000000000']}];
+ var M=L('Jan Feb Mar','jan feb mrt').split(' '),DN=L('Mon Tue Wed Thu Fri Sat Sun','ma di wo do vr za zo').split(' '),HP=[L('Morning','Ochtend'),L('Afternoon','Middag')],w=0,sel={};
+ function dt(k,d){var x=new Date(Date.UTC(2027,0,4+k*7+d));return x.getUTCDate()+' '+M[x.getUTCMonth()]}
+ function free(b){var f=b.split('0').length-1;return f===14?L('All free','Alles vrij'):f?String(f/2).replace('.',L('.',','))+L(' of 7 free',' van 7 vrij'):L('Full','Vol')}
+ function weeks(){wks.textContent='';V.forEach(function(v){var r=el('div','wkr');r.appendChild(el('h3','',v.n));var g=el('div');v.c.forEach(function(b,k){var t=el('button','wkt');t.type='button';t.setAttribute('aria-pressed',k===w);t.appendChild(el('b','',L('Wk ','Wk ')+(k+1)));t.appendChild(el('span','',dt(k,0)));var a=el('div','bar');a.setAttribute('aria-hidden','true');b.split('').forEach(function(c){a.appendChild(el('i',c==='1'?'b':''))});t.appendChild(a);t.appendChild(el('b','',free(b)));t.addEventListener('click',function(){w=k;weeks();plan();$('#planner').scrollIntoView({block:'nearest'})});g.appendChild(t)});r.appendChild(g);wks.appendChild(r)})}
+ function plan(){var p=$('#planner');p.textContent='';$('#wkh').textContent=L('2. Choose your half days: week ','2. Kies je halve dagen: week ')+(w+1)+' ('+dt(w,0)+' – '+dt(w,6)+')';V.forEach(function(v,i){var b=el('div','pl');b.appendChild(el('h3','',v.n));var g=el('div','pg');g.appendChild(el('span'));DN.forEach(function(d,k){g.appendChild(el('b','',d+' '+dt(w,k).split(' ')[0]))});HP.forEach(function(h,a){g.appendChild(el('span','rw',h));for(var d=0;d<7;d++){(function(d){var id=i+'-'+w+'-'+d+'-'+a;if(v.c[w][d*2+a]==='1'){var x=el('div','bk');x.appendChild(el('span','',L('booked','geboekt')));x.setAttribute('aria-label',DN[d]+' '+h+', '+L('booked','geboekt'));g.appendChild(x)}else{var t=el('button','',sel[id]?'✓':'+');t.type='button';t.setAttribute('aria-pressed',!!sel[id]);t.setAttribute('aria-label',v.n+', '+DN[d]+' '+dt(w,d)+', '+h);t.addEventListener('click',function(){if(sel[id])delete sel[id];else sel[id]=1;t.textContent=sel[id]?'✓':'+';t.setAttribute('aria-pressed',!!sel[id]);sum()});g.appendChild(t)}})(d)}});b.appendChild(g);p.appendChild(b)});sum()}
+ function sum(){var ks=Object.keys(sel).sort(),k=$('#vk').value,n=+$('#vn').value||1,o=[],warn='';V.forEach(function(v,i){var a=ks.filter(function(x){return x[0]===String(i)});if(!a.length)return;var g=v.t-2,m=k==='p'?Math.floor(g/2):k==='c'?g-4:g;o.push(v.n+': '+a.map(function(x){var q=x.split('-');return DN[q[2]]+' '+dt(+q[1],+q[2])+' '+HP[q[3]].toLowerCase()}).join(', '));if(n>m)warn+=' '+v.n+L(' takes up to ',' heeft plaats voor hoogstens ')+m+L(' guests on this kind of trip.',' gasten bij dit soort uitje.')});
+  $('#vsum').textContent=o.length?o.join(' | ')+'.'+warn:L('Nothing chosen yet. Tap a + in the calendar.','Nog niets gekozen. Tik op een + in de kalender.');
+  var b=$('#vmail');if(o.length)b.removeAttribute('aria-disabled');else b.setAttribute('aria-disabled','true');
+  var s=$('#vk');b.href=o.length?mailto(L('Vehicle request','Aanvraag vervoer'),o.join('\n')+'\n'+L('Kind of trip: ','Soort uitje: ')+s.options[s.selectedIndex].text+'\n'+L('People: ','Personen: ')+n):'#plan'}
+ $('#vk').addEventListener('change',sum);$('#vn').addEventListener('input',sum);weeks();plan()})();
+/* review form */
+var rv=$('#rv');
+if(rv)(function(){function go(){var n=+$('#rr').value,d=$('#rd');d.textContent='';for(var i=0;i<5;i++)d.appendChild(el('i',i<n?'b':''));$('#ro').textContent=$('#rt').value||L('[Your title]','[Je titel]');$('#rp').textContent=$('#rx').value||L('[Your text]','[Je tekst]');$('#rm').textContent=n+L(' of 5 · ',' van 5 · ')+$('#ra').value}
+ rv.addEventListener('input',go);go();$('#rc').addEventListener('click',function(){var t=$('#rt').value+'\n\n'+$('#rx').value;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('#rs').textContent=L('Copied.','Gekopieerd.')},function(){$('#rs').textContent=L('Copying did not work. Select the text and copy it yourself.','Kopiëren lukte niet. Selecteer de tekst en kopieer hem zelf.')})})})();
+/* app example */
+var phn=$('#phone');
+if(phn)(function(){var n=2;function show(k){$$('.scr',phn).forEach(function(s){s.hidden=s.dataset.s!==k});$$('nav [data-go],.apl [data-go]').forEach(function(b){if(b.dataset.go===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});$('.ps',phn).scrollTop=0}
+ $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.go);if(b.closest('.apl')&&window.innerWidth<901)phn.scrollIntoView({block:'start'})})});
+ function cnt(){n=$$('[data-seen][aria-pressed=true]',phn).length;$$('[data-n]',phn).forEach(function(e){e.textContent=n});$$('[data-nt]',phn).forEach(function(e){e.textContent=n+5})}
+ phn.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=b.closest('.lg');
+  if('seen' in b.dataset||'photo' in b.dataset){var on=b.getAttribute('aria-pressed')!=='true',s=$('[data-seen]',r),p=$('[data-photo]',r);b.setAttribute('aria-pressed',on);if(b===p&&on)s.setAttribute('aria-pressed',true);if(b===s&&!on)p.setAttribute('aria-pressed',false);cnt();$('[data-gps]',phn).textContent=on?$('b',r).textContent+L(' logged · 07:12 · Abuko',' vastgelegd · 07:12 · Abuko'):$('b',r).textContent+L(' changed',' aangepast')}
+  if('plus' in b.dataset){var c=$('[data-hc]',r),h=$('[data-ht]',phn);c.textContent=+c.textContent+1;h.textContent=+h.textContent+1}
+  if('ready' in b.dataset){$('[data-st]',phn).textContent=L('waiting for the guide','wacht op de gids');b.textContent=L('Sent to the guide','Naar de gids gestuurd');b.disabled=true}});
+ $('.cf',phn).addEventListener('submit',function(e){e.preventDefault();var i=$('input',e.target);if(i.value.trim()){$('.ch',phn).appendChild(el('p','me',i.value.trim()));i.value='';$('.ps',phn).scrollTop=9999}});show('today')})();
 })();
