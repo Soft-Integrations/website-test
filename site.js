@@ -51,7 +51,7 @@ if(list){(function(){
   if(nar.matches)det.hidden=true;
   $('#cnt').textContent=k?k+L(k===1?' species':' species',k===1?' soort':' soorten'):L('No birds found. Try a shorter name or choose all groups.','Geen vogels gevonden. Probeer een kortere naam of kies alle groepen.')}
  q.addEventListener('input',filter);g.addEventListener('change',filter);[fp,fc].forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');filter()})});
- function jump(){var m=/^#b(\d+)$/.exec(location.hash),r=m&&document.getElementById('b'+m[1]);if(r){cur=null;show(r);r.scrollIntoView({block:'center'});return true}}
+ function jump(){var m=/^#b(\d+)$/.exec(location.hash),r=m&&document.getElementById('b'+m[1]);if(r){cur=null;show(r);if(nar.matches)r.scrollIntoView({block:'center'});else list.scrollTop=r.offsetTop-list.offsetTop-120;return true}}
  filter();if(!jump()&&!nar.matches)show(document.getElementById('b361'));window.addEventListener('hashchange',jump);
 })()}
 /* my list */
