@@ -140,3 +140,11 @@ pre{font:400 .875rem/1.5 "Source Sans 3",Calibri,sans-serif;white-space:pre-wrap
 .day .tg [aria-pressed=true],.day .pk [aria-pressed=true],.day .lg [aria-pressed=true],.day .lg [data-plus]{background:var(--od);color:var(--o);border-color:#111}
 /* dark button: black border on light ochre, light ochre border on the in-between ochre */
 .day .blk .btn.light,.day .mapcol .btn.light,.day .dc .pk [aria-pressed=true]{border-color:var(--o)}
+/* esri maps */
+.mapw{position:relative}.mapl{position:absolute;inset:0;font:400 .8125rem/1.4 "Source Sans 3",Calibri,sans-serif;color:#111;visibility:hidden}.mapw.live .mapl{visibility:visible}.mapw.live>svg{visibility:hidden}
+.pin{display:block;width:26px;height:26px;border-radius:50%;background:#111;border:2px solid #fff;color:#fff;font:700 .8125rem/22px "Source Sans 3",Calibri,sans-serif;text-align:center}
+.pin b{position:absolute;white-space:nowrap;color:#111;font-size:.875rem;line-height:1.2;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 5px #fff}.pin .r{left:29px;top:3px}.pin .l{right:29px;top:3px}.pin .b{top:25px;left:50%;transform:translateX(-50%)}.pin .t{bottom:25px;left:50%;transform:translateX(-50%)}
+.mapt{position:absolute;left:8px;top:8px;z-index:3;display:flex}.mapt button{background:var(--o);color:#111;border:1px solid #111;font-weight:700;font-size:.8125rem;padding:4px 10px;min-height:30px}.mapt button+button{border-left:0}.mapt [aria-pressed=true]{background:var(--od);color:var(--o)}
+.sat .pin b{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 5px #000}
+.mapl .maplibregl-ctrl-attrib a{color:#333}
+@media(max-width:640px){.pin b{font-size:.78rem}.mapt button{min-height:36px}}
